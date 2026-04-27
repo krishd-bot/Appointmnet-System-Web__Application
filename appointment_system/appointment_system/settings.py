@@ -40,16 +40,20 @@ INSTALLED_APPS = [
     'rest_framework',
     'apps.users',
     'apps.doctors',
-    'apps.appointments'
+    'apps.appointments',
+    'rest_framework_simplejwt',
+    
 ]
 
 REST_FRAMEWORK = {
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.AllowAny',
-    ],
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    )
 }
 
 MIDDLEWARE = [
+    
+    'django.middleware.common.CommonMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -127,4 +131,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 # for mdoels
-AUTH_USER_MODEL = 'users.User'
+
+# for connect frontend 
+
+
